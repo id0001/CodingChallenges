@@ -14,7 +14,7 @@ public class Challenge06
         foreach (var (type, from, to) in input.Lines(Extract))
         {
             var rect = new Rectangle(from, to - from);
-            foreach (var p in rect.EnumeratePointsInRectangle())
+            foreach (var p in rect.Points)
             {
                 grid[p.Y, p.X] = type switch
                 {
@@ -36,7 +36,7 @@ public class Challenge06
         foreach (var (type, from, to) in input.Lines(Extract))
         {
             var rect = new Rectangle(from, to - from);
-            foreach (var p in rect.EnumeratePointsInRectangle())
+            foreach (var p in rect.Points)
             {
                 grid[p.Y, p.X] = Math.Max(0, grid[p.Y, p.X] + type switch
                 {

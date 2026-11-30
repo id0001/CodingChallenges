@@ -26,6 +26,10 @@
         {
             public Vector2 ToVector2() => new Vector2(source.X, source.Y);
 
+            public Point3 ToPoint3() => new(source.X, source.Y, 0);
+            
+            public Point4 ToPoint4() => new(source.X, source.Y, 0, 0);
+
             public int ToIndex(int width) => Point2.ToIndex(source.X, source.Y, width);
 
             public Point2 GridFlip(FlipDirection direction, int rows, int columns) => Point2.GridFlip(direction, source.X, source.Y, rows, columns);

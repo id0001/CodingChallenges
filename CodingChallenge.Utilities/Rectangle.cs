@@ -22,6 +22,35 @@ namespace CodingChallenge.Utilities
 
         public long LongArea => Math.Abs((long)Width * Height);
 
+        public IEnumerable<Point2> Points
+        {
+            get
+            {
+                for (var y = Top; y < Bottom; y++)
+                    for (var x = Left; x < Right; x++)
+                        yield return new Point2(x, y);
+            }
+        }
+
+        public IEnumerable<Point2> Border
+        {
+            get
+            {
+                for (var x = Left; x < Right; x++)
+                    yield return new Point2(x, Top);
+
+                for (var y = Top; y < Bottom; y++)
+                    yield return new Point2(Right - 1, y);
+
+                for (var x = Right - 1; x >= Left; x--)
+                    yield return new Point2(x, Bottom - 1);
+
+                for (var y = Bottom - 1; y >= Top; y--)
+                    yield return new Point2(Left, y);
+            }
+        }
+
+
         public override string ToString() => $"[X: {X}, Y: {Y}, Width: {Width}, Height: {Height}]";
 
         public bool Contains(Point2 p)
@@ -31,8 +60,8 @@ namespace CodingChallenge.Utilities
 
         public Rectangle Intersect(Rectangle target) => Intersect(this, target);
 
-        public Rectangle Expand(int amount)
-            => new(X - amount, Y - amount, Width + amount, Height + amount);
+        public Rectangle Inflate(int amount)
+            => new(X - amount, Y - amount, Width + (amount * 2), Height + (amount * 2));
 
         public IEnumerable<Rectangle> Subdivide(int divisor)
         {

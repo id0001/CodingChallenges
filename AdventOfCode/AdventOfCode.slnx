@@ -7,6 +7,7 @@
     <Project Path="Years/2019/2019.csproj" Id="aa397a2f-4647-46e1-a741-1cc0db528b38" />
     <Project Path="Years/2020/2020.csproj" />
     <Project Path="Years/2025/2025.csproj" />
+    <Project Path="Years/2026/2026.csproj" Id="89694cb9-939f-4635-9374-f4252235ec60" />
   </Folder>
   <Project Path="../CodingChallenge.Utilities/CodingChallenge.Utilities.csproj" />
   <Project Path="Core/AdventOfCode.Core.csproj" />

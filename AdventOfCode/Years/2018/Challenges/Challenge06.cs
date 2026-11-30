@@ -20,7 +20,7 @@ public class Challenge06
         var areas = new Dictionary<Point2, int>();
         var cloud = new PointCloud2(coords);
 
-        foreach (var p in cloud.Bounds.EnumeratePointsInRectangle())
+        foreach (var p in cloud.Bounds.Points)
         {
             if (!TryGetClosestCoord(p, coords, out var closest))
                 continue;
@@ -47,7 +47,7 @@ public class Challenge06
         var cloud = new PointCloud2(coords);
 
         var totalArea = 0;
-        foreach (var p in cloud.Bounds.EnumeratePointsInRectangle())
+        foreach (var p in cloud.Bounds.Points)
         {
             if (coords.Sum(c => Point2.ManhattanDistance(c, p)) < 10000)
                 totalArea++;

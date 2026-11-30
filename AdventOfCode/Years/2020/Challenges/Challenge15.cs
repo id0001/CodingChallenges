@@ -1,18 +1,41 @@
 using CodingChallenge.Utilities.Attributes;
-using CodingChallenge.Utilities.Extensions;
 
 namespace AdventOfCode2020.Challenges;
 
-//[Challenge(15)]
+[Challenge(15)]
 public class Challenge15
 {
-    // [Part(1, "1194")]
-    // public string Part1(string input)
-    // {
-    // }
+    private static readonly int[] StartingNumbers = [6, 13, 1, 15, 2, 0];
 
-    // [Part(2, "48710")]
-    // public string Part2(string input)
-    // {
-    // }
+    [Part(1, "1194")]
+    public string Part1(string input) => RunGame(StartingNumbers, 2020).ToString();
+
+    [Part(2, "48710")]
+    public string Part2(string input) => RunGame(StartingNumbers, 30000000).ToString();
+
+    private static int RunGame(IReadOnlyList<int> startingNumbers, int turns)
+    {
+        var lookup = new Dictionary<int, int>();
+
+        for (var i = 0; i < startingNumbers.Count - 1; i++)
+            lookup.Add(startingNumbers[i], i);
+
+        var last = 0;
+
+        for (var i = startingNumbers.Count; i < turns; i++)
+        {
+            if (!lookup.TryGetValue(last, out int value))
+            {
+                lookup.Add(last, i - 1);
+                last = 0;
+                continue;
+            }
+
+            var diff = i - 1 - value;
+            lookup[last] = i - 1;
+            last = diff;
+        }
+
+        return last;
+    }
 }

@@ -14,7 +14,7 @@ public class Challenge03
         var map = new SpatialMap2<int>();
         foreach(var claim in input.Lines(ParseLine))
         {
-            foreach (var point in claim.Square.EnumeratePointsInRectangle())
+            foreach (var point in claim.Square.Points)
                 map[point]++;
         }
 

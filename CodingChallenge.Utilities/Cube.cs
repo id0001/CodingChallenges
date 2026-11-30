@@ -1,6 +1,4 @@
-﻿using CodingChallenge.Utilities.Mathematics;
-
-namespace CodingChallenge.Utilities
+﻿namespace CodingChallenge.Utilities
 {
     public readonly record struct Cube(int X, int Y, int Z, int Width, int Height, int Depth)
     {
@@ -82,6 +80,9 @@ namespace CodingChallenge.Utilities
                             yield return new Point3(x, y, z);
             }
         }
+
+        public Cube Inflate(int amount)
+           => new(X - amount, Y - amount, Z - amount, Width + (amount* 2), Height + (amount * 2), Depth + (amount * 2));
 
         public bool IntersectsWith(Cube other) => Intersects(this, other);
 
