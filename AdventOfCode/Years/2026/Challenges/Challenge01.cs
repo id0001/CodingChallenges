@@ -9,9 +9,9 @@ public class Challenge01
     [Part(1, "206750750")]
     public string Part1(string input) => input
         .Lines(line => line.As<int>())
-        .GroupBy(n => n)
-        .OrderByDescending(x => x.Count())
-        .Select(x => x.Key)
+        .CountBy(n => n)
+        .OrderByDescending(n => n.Value)
+        .Select(n => n.Key)
         .Take(3)
         .Product()
         .ToString();
@@ -19,9 +19,9 @@ public class Challenge01
     [Part(2, "25145320")]
     public string Part2(string input) => input
         .Lines(line => line.As<int>())
-        .GroupBy(n => n)
-        .OrderBy(x => x.Count())
-        .Select(x => x.Key)
+        .CountBy(n => n)
+        .OrderBy(n => n.Value)
+        .Select(n => n.Key)
         .Take(3)
         .Product()
         .ToString();
