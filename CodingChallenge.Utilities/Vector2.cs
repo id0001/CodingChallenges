@@ -20,7 +20,7 @@
         /// <param name="pivot">The pivot to rotate around</param>
         /// <param name="angle">The angle in radians to rotate by</param>
         /// <returns>The new rotated vector</returns>
-        public Vector2 TurnAround(Vector2 pivot, double angle)
+        public Vector2 RotateAround(Vector2 pivot, double angle)
         {
             var sin = Math.Sin(angle);
             var cos = Math.Cos(angle);

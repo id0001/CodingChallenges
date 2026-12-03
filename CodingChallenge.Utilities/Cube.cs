@@ -60,12 +60,12 @@
             get
             {
                 yield return new Point3(X, Y, Z);
-                yield return new Point3(X + Width, Y, Z);
-                yield return new Point3(X + Width, Y + Height, Z);
-                yield return new Point3(X, Y + Height, Z);
-                yield return new Point3(X, Y, Z + Depth);
-                yield return new Point3(X + Width, Y, Z + Depth);
-                yield return new Point3(X + Width, Y + Height, Z + Depth);
+                yield return new Point3(X + Width - 1, Y, Z);
+                yield return new Point3(X + Width - 1, Y + Height - 1, Z);
+                yield return new Point3(X, Y + Height - 1, Z);
+                yield return new Point3(X, Y, Z + Depth - 1);
+                yield return new Point3(X + Width - 1, Y, Z + Depth - 1);
+                yield return new Point3(X + Width - 1, Y + Height - 1, Z + Depth - 1);
                 yield return new Point3(X, Y + Height, Z + Depth);
             }
         }
@@ -75,14 +75,15 @@
             get
             {
                 for (var z = Front; z < Back; z++)
-                    for (var y = Top; y < Bottom; y++)
-                        for (var x = Left; x < Right; x++)
-                            yield return new Point3(x, y, z);
+                for (var y = Top; y < Bottom; y++)
+                for (var x = Left; x < Right; x++)
+                    yield return new Point3(x, y, z);
             }
         }
 
         public Cube Inflate(int amount)
-           => new(X - amount, Y - amount, Z - amount, Width + (amount* 2), Height + (amount * 2), Depth + (amount * 2));
+            => new(X - amount, Y - amount, Z - amount, Width + (amount * 2), Height + (amount * 2),
+                Depth + (amount * 2));
 
         public bool IntersectsWith(Cube other) => Intersects(this, other);
 
@@ -91,13 +92,13 @@
 
         public IEnumerable<Cube> Subdivide(int divisor)
         {
-            if(Width % divisor != 0 || Height % divisor != 0 || Depth % divisor != 0)
+            if (Width % divisor != 0 || Height % divisor != 0 || Depth % divisor != 0)
                 throw new ArgumentException($"Cannot subdivide cube {this} into {divisor} parts.");
 
-            for(var z = Front; z < Back; z += Depth / divisor)
-                for (var y = Top; y < Bottom; y += Height / divisor)
-                    for (var x = Left; x < Right; x += Width / divisor)
-                        yield return new Cube(x, y, z, Width / divisor, Height / divisor, Depth / divisor);
+            for (var z = Front; z < Back; z += Depth / divisor)
+            for (var y = Top; y < Bottom; y += Height / divisor)
+            for (var x = Left; x < Right; x += Width / divisor)
+                yield return new Cube(x, y, z, Width / divisor, Height / divisor, Depth / divisor);
         }
 
         public static bool Intersects(Cube a, Cube b)
@@ -119,9 +120,11 @@
             var topSide = Math.Max(a.Top, b.Top);
             var backSide = Math.Min(a.Back, b.Back);
             var frontSide = Math.Max(a.Front, b.Front);
-            return new Cube(leftSide, topSide, frontSide, rightSide - leftSide, bottomSide - topSide, backSide - frontSide);
+            return new Cube(leftSide, topSide, frontSide, rightSide - leftSide, bottomSide - topSide,
+                backSide - frontSide);
         }
 
-        public override string ToString() => $"[X: {X}, Y: {Y}, Z: {Z}, Width: {Width}, Height: {Height}, Depth: {Depth}";
+        public override string ToString() =>
+            $"[X: {X}, Y: {Y}, Z: {Z}, Width: {Width}, Height: {Height}, Depth: {Depth}";
     }
 }

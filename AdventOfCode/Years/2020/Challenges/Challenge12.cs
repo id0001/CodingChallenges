@@ -55,8 +55,8 @@ public class Challenge12
                 case 'S': w = w with { Y = w.Y + value }; break;
                 case 'E': w = w with { X = w.X + value }; break;
                 case 'W': w = w with { X = w.X - value }; break;
-                case 'L': w = w.TurnAround(s, -Trigonometry.DegreeToRadian(value)); break;
-                case 'R': w = w.TurnAround(s, Trigonometry.DegreeToRadian(value)); break;
+                case 'L': w = w.RotateAround(s, -Trigonometry.DegreeToRadian(value)); break;
+                case 'R': w = w.RotateAround(s, Trigonometry.DegreeToRadian(value)); break;
                 case 'F':
                     var r = Math.Atan2(w.Y - s.Y, w.X - s.X);
                     var dist = (w - s).ToVector2().Length;

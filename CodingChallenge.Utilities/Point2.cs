@@ -53,7 +53,7 @@
         /// <param name="pivot">The pivot to rotate around</param>
         /// <param name="angle">The angle in radians to rotate by</param>
         /// <returns>The new rotated point</returns>
-        public Point2 TurnAround(Point2 pivot, double angle)
+        public Point2 RotateAround(Point2 pivot, double angle)
         {
             var sin = Math.Sin(angle);
             var cos = Math.Cos(angle);

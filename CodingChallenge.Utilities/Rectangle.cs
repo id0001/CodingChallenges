@@ -21,6 +21,17 @@ namespace CodingChallenge.Utilities
         public int Area => Math.Abs(Width * Height);
 
         public long LongArea => Math.Abs((long)Width * Height);
+        
+        public IEnumerable<Point2> Vertices
+        {
+            get
+            {
+                yield return new Point2(X, Y);
+                yield return new Point2(X + Width - 1, Y);
+                yield return new Point2(X + Width - 1, Y + Height - 1);
+                yield return new Point2(X, Y + Height - 1);
+            }
+        }
 
         public IEnumerable<Point2> Points
         {
