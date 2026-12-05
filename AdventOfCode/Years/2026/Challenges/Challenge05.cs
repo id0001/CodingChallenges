@@ -33,10 +33,9 @@ public class Challenge05
         {
             var (current, op) = queue.Dequeue();
             var next = op(current);
-            if (next > 9999)
-                continue;
-
-            if (!visited.Add(next))
+            
+            // Don't follow paths that produce numbers already visited or numbers greater than 9999, as they are not valid.
+            if (next > 9999 || !visited.Add(next))
                 continue;
 
             foreach (var nextOp in operations)
