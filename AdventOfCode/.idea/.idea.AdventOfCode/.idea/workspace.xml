@@ -26,6 +26,7 @@
     <list default="true" id="835be569-0733-4b48-9f2a-ff38b46959ec" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.AdventOfCode/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.AdventOfCode/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Years/2026/Challenges/Challenge04.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Years/2026/Challenges/Challenge04.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Years/2026/Challenges/Challenge05.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Years/2026/Challenges/Challenge05.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,6 +50,7 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/136c194f96aa8e1cd2c89d11507015b454740f5e6972a94e1e767e37b376dd/ArgumentOutOfRangeException.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/9a6b1457cbcf17db31a383ba49ef9bcc786cf3ef77146d997eee499b27a46d/Object.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -56,61 +58,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="4.1059395276060257E-4" />
-      <entry key="MS500" value="0.21022410381343762" />
-      <entry key="S2" value="0.6779429748549144" />
-      <entry key="S5" value="1.02569164936994" />
-      <entry key="S10" value="1.9963169303849764" />
-      <entry key="S30" value="4.737746988973519" />
-      <entry key="S60" value="6.425001634384948" />
-      <entry key="M2" value="9.087212322867941" />
-      <entry key="M5" value="19.092268301947975" />
-      <entry key="M10" value="30.869612292280436" />
-      <entry key="M15" value="39.77070860282528" />
-      <entry key="M30" value="64.76719225717815" />
-      <entry key="H1" value="114.56224219849094" />
-      <entry key="H2" value="186.58933216474549" />
-      <entry key="H4" value="283.0789610097463" />
-      <entry key="D1" value="646.1130645064342" />
-      <entry key="W1" value="808.9486524503099" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000000781094263" />
+      <entry key="S2" value="1.0297286961652345" />
+      <entry key="S5" value="1.2452476050048615" />
+      <entry key="S10" value="1.5309042415664513" />
+      <entry key="S30" value="3.2715986252812757" />
+      <entry key="S60" value="8.169549288313526" />
+      <entry key="M2" value="21.689832380792183" />
+      <entry key="M5" value="59.851208791600754" />
+      <entry key="M10" value="117.06973928777647" />
+      <entry key="M15" value="169.33437440255292" />
+      <entry key="M30" value="277.05512096039877" />
+      <entry key="H1" value="373.5809805080973" />
+      <entry key="H2" value="439.8332531590603" />
+      <entry key="H4" value="487.0550303176816" />
+      <entry key="D1" value="880.1916715772716" />
+      <entry key="W1" value="1278.8040195664012" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000000005067" />
-      <entry key="S2" value="1.000843689636133" />
-      <entry key="S5" value="1.0589487468764387" />
-      <entry key="S10" value="1.2432432634665096" />
-      <entry key="S30" value="1.7077574121522772" />
-      <entry key="S60" value="2.2111522898646268" />
-      <entry key="M2" value="3.379160324904001" />
-      <entry key="M5" value="7.485331965913016" />
-      <entry key="M10" value="12.540607360682515" />
-      <entry key="M15" value="17.206456224521773" />
-      <entry key="M30" value="31.93186262309773" />
-      <entry key="H1" value="59.53097475027779" />
-      <entry key="H2" value="96.29888923688083" />
-      <entry key="H4" value="142.17879880382824" />
-      <entry key="D1" value="305.7973953368369" />
-      <entry key="W1" value="378.306048063178" />
+      <entry key="MS100" value="2.240145268878702E-256" />
+      <entry key="MS500" value="7.41404532084635E-52" />
+      <entry key="S2" value="1.6501134685994534E-13" />
+      <entry key="S5" value="7.709268957684093E-6" />
+      <entry key="S10" value="0.0027996655052759272" />
+      <entry key="S30" value="0.24996619412147916" />
+      <entry key="S60" value="1.5246054019716264" />
+      <entry key="M2" value="5.000984635482005" />
+      <entry key="M5" value="14.098387127856514" />
+      <entry key="M10" value="29.381690281046165" />
+      <entry key="M15" value="43.92006004094333" />
+      <entry key="M30" value="73.60057902464983" />
+      <entry key="H1" value="99.67938809466155" />
+      <entry key="H2" value="117.37315348270963" />
+      <entry key="H4" value="131.7578318716662" />
+      <entry key="D1" value="308.70627303077947" />
+      <entry key="W1" value="490.8642857148376" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.054788331125655544" />
-      <entry key="MS500" value="0.6137525855237452" />
-      <entry key="S2" value="1.349007055411929" />
-      <entry key="S5" value="1.9020645762233894" />
-      <entry key="S10" value="3.0978438008939544" />
-      <entry key="S30" value="6.352388708236457" />
-      <entry key="S60" value="8.5716215958186" />
-      <entry key="M2" value="12.420174367199" />
-      <entry key="M5" value="26.54153897680234" />
-      <entry key="M10" value="43.38125453073505" />
-      <entry key="M15" value="56.95122093546428" />
-      <entry key="M30" value="96.67581745393511" />
-      <entry key="H1" value="174.07162828311834" />
-      <entry key="H2" value="282.8704167835776" />
-      <entry key="H4" value="425.2439176422808" />
-      <entry key="D1" value="951.9047778271029" />
-      <entry key="W1" value="1187.2536679008206" />
+      <entry key="MS100" value="0.9592641193252643" />
+      <entry key="MS500" value="0.9917175032178022" />
+      <entry key="S2" value="1.0275691038770678" />
+      <entry key="S5" value="1.244150861041616" />
+      <entry key="S10" value="1.5327840082779758" />
+      <entry key="S30" value="3.512610974995325" />
+      <entry key="S60" value="9.660370681526578" />
+      <entry key="M2" value="26.624168428329554" />
+      <entry key="M5" value="73.86747850834612" />
+      <entry key="M10" value="146.36977897801538" />
+      <entry key="M15" value="213.1750608864353" />
+      <entry key="M30" value="350.5901431354414" />
+      <entry key="H1" value="473.2159635437575" />
+      <entry key="H2" value="557.1802056655534" />
+      <entry key="H4" value="618.7981977891719" />
+      <entry key="D1" value="1188.8922297893507" />
+      <entry key="W1" value="1769.6669822347446" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -145,7 +147,7 @@
   "keyToString": {
     ".NET Project.2015.executor": "Debug",
     ".NET Project.2017.executor": "Run",
-    ".NET Project.2026.executor": "Debug",
+    ".NET Project.2026.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -163,7 +165,7 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "reference.settingsdialog.IDE.editor.colors.Color Scheme Font",
+    "settings.editor.selected.configurable": "com.github.copilot.settings.completions.CompletionsConfigurable",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -380,7 +382,7 @@
       <workItem from="1766508477965" duration="191000" />
       <workItem from="1796323608336" duration="90000" />
       <workItem from="1796326246454" duration="6143000" />
-      <workItem from="1796375268003" duration="7170000" />
+      <workItem from="1796375268003" duration="12686000" />
     </task>
     <servers />
   </component>

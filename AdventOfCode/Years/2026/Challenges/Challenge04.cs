@@ -1,5 +1,4 @@
 using CodingChallenge.Utilities.Attributes;
-using CodingChallenge.Utilities.Collections.Graphs;
 using CodingChallenge.Utilities.Extensions;
 
 namespace AdventOfCode2026.Challenges;
