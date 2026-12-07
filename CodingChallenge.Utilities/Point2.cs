@@ -149,6 +149,8 @@
 
         public static Point2 operator *(int left, Point2 right) => new(left * right.X, left * right.Y);
 
+        public static Point2 operator /(Point2 left, int right) => new(left.X / right, left.Y / right);
+
         public static implicit operator Point3(Point2 p) => new(p.X, p.Y, 0);
 
         #endregion
