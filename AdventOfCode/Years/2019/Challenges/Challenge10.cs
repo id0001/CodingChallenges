@@ -1,8 +1,8 @@
 using CodingChallenge.Utilities;
 using CodingChallenge.Utilities.Attributes;
 using CodingChallenge.Utilities.Comparers;
-using CodingChallenge.Utilities.Exceptions;
 using CodingChallenge.Utilities.Extensions;
+using System.Numerics;
 
 namespace AdventOfCode2019.Challenges;
 

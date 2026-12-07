@@ -1,4 +1,6 @@
-﻿namespace CodingChallenge.Utilities
+﻿using System.Numerics;
+
+namespace CodingChallenge.Utilities
 {
     public abstract record Line2
     {
@@ -71,9 +73,9 @@
         }
     }
 
-    public sealed record DiagonalLine2(double Slope, double Offset) : Line2;
+    public sealed record DiagonalLine2(float Slope, float Offset) : Line2;
 
-    public sealed record VerticalLine2(double X) : Line2;
+    public sealed record VerticalLine2(float X) : Line2;
 
-    public sealed record HorizontalLine2(double Y) : Line2;
+    public sealed record HorizontalLine2(float Y) : Line2;
 }

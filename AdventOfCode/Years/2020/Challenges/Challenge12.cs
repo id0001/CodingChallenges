@@ -58,9 +58,9 @@ public class Challenge12
                 case 'L': w = w.RotateAround(s, -Trigonometry.DegreeToRadian(value)); break;
                 case 'R': w = w.RotateAround(s, Trigonometry.DegreeToRadian(value)); break;
                 case 'F':
-                    var r = Math.Atan2(w.Y - s.Y, w.X - s.X);
-                    var dist = (w - s).ToVector2().Length;
-                    var d = new Point2((int)Math.Round(Math.Cos(r) * dist), (int)Math.Round(Math.Sin(r) * dist));
+                    var r = MathF.Atan2(w.Y - s.Y, w.X - s.X);
+                    var dist = (w - s).ToVector2().Length();
+                    var d = new Point2((int)MathF.Round(MathF.Cos(r) * dist), (int)MathF.Round(MathF.Sin(r) * dist));
                     s += d * value;
                     w += d * value;
                     break;
