@@ -51,43 +51,43 @@ public class Challenge20
 
                 foreach (var image in openSet.Except(closedSet))
                 {
-                    foreach (var orientation in Image.Orientations)
+                    foreach (var orientation in GridOrientation.All)
                     {
-                        var orientedImage = new Image(image.Id, image.Original, orientation);
+                        var orientedGrid = image with { Grid = image.Grid with { Orientation = orientation } };
 
                         switch (direction)
                         {
                             case (0, -1): // Top
-                                if (map[coord].BorderTop.SequenceEqual(orientedImage.BorderBottom))
+                                if (map[coord].BorderTop.SequenceEqual(image.BorderBottom))
                                 {
-                                    map[neighbor] = orientedImage;
+                                    map[neighbor] = orientedGrid;
                                     stack.Push(neighbor);
                                     closedSet.Add(image);
                                     continue neighbor;
                                 }
                                 break;
                             case (1, 0): // Right
-                                if (map[coord].BorderRight.SequenceEqual(orientedImage.BorderLeft))
+                                if (map[coord].BorderRight.SequenceEqual(image.BorderLeft))
                                 {
-                                    map[neighbor] = orientedImage;
+                                    map[neighbor] = orientedGrid;
                                     stack.Push(neighbor);
                                     closedSet.Add(image);
                                     continue neighbor;
                                 }
                                 break;
                             case (0, 1): // Left
-                                if (map[coord].BorderLeft.SequenceEqual(orientedImage.BorderRight))
+                                if (map[coord].BorderLeft.SequenceEqual(image.BorderRight))
                                 {
-                                    map[neighbor] = orientedImage;
+                                    map[neighbor] = orientedGrid;
                                     stack.Push(neighbor);
                                     closedSet.Add(image);
                                     continue neighbor;
                                 }
                                 break;
                             case (-1, 0): // Bottom
-                                if (map[coord].BorderBottom.SequenceEqual(orientedImage.BorderTop))
+                                if (map[coord].BorderBottom.SequenceEqual(image.BorderTop))
                                 {
-                                    map[neighbor] = orientedImage;
+                                    map[neighbor] = orientedGrid;
                                     stack.Push(neighbor);
                                     closedSet.Add(image);
                                     continue neighbor;
@@ -109,42 +109,21 @@ public class Challenge20
             var lines = block.Lines().ToArray();
             var id = lines[0].Extract<int>(@"Tile (\d+):");
             var grid = string.Join(Environment.NewLine, lines[1..]).ToGrid();
-            yield return new Image(id, grid, new Orientation(0, false));
+            yield return new Image(id, new ProjectedGrid2<char>(grid));
         }
     }
 
-    private record Image(int Id, Grid2<char> Original, Orientation CurrentOrientation)
+    private record Image(int Id, ProjectedGrid2<char> Grid)
     {
-        public static Orientation[] Orientations =
-            [
-            new Orientation(0, false),
-            new Orientation(1, false),
-            new Orientation(2, false),
-            new Orientation(3, false),
-            new Orientation(0, true),
-            new Orientation(1, true),
-            new Orientation(2, true),
-            new Orientation(3, true),
-            ];
-
         public char this[int y, int x]
         {
-            get
-            {
-                var p = Translate(new Point2(x, y), CurrentOrientation);
-                return Original[p];
-            }
-
-            set
-            {
-                var p = Translate(new Point2(x, y), CurrentOrientation);
-                Original[p] = value;
-            }
+            get => Grid[y, x];
+            set => Grid[y, x] = value;
         }
 
-        public int Width => CurrentOrientation.Turn % 2 == 0 ? Original.ColumnCount : Original.RowCount;
+        public int Width => Grid.ColumnCount;
 
-        public int Height => CurrentOrientation.Turn % 2 == 0 ? Original.RowCount : Original.ColumnCount;
+        public int Height => Grid.RowCount;
 
         public IEnumerable<char> BorderTop => Enumerable.Range(0, Width).Select(x => this[0, x]);
 
@@ -153,28 +132,5 @@ public class Challenge20
         public IEnumerable<char> BorderBottom => Enumerable.Range(0, Width).Select(x => this[Height - 1, x]);
 
         public IEnumerable<char> BorderLeft => Enumerable.Range(0, Height).Select(y => this[y, 0]);
-
-        private Point2 Translate(Point2 point, Orientation orientation)
-        {
-            var width = Original.ColumnCount;
-            var height = Original.RowCount;
-            var normalizedRotation = ((orientation.Turn % 4) + 4) % 4;
-            var transformedWidth = normalizedRotation % 2 == 0 ? width : height;
-            var transformedHeight = normalizedRotation % 2 == 0 ? height : width;
-
-            var x = orientation.Flipped ? transformedWidth - 1 - point.X : point.X;
-            var y = point.Y;
-
-            return normalizedRotation switch
-            {
-                0 => new Point2(x, y),
-                1 => new Point2(y, height - 1 - x),
-                2 => new Point2(width - 1 - x, height - 1 - y),
-                3 => new Point2(width - 1 - y, x),
-                _ => throw new InvalidOperationException()
-            };
-        }
     }
-
-    private readonly record struct Orientation(int Turn, bool Flipped);
 }

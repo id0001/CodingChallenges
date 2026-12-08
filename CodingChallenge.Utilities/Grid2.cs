@@ -55,7 +55,6 @@ namespace CodingChallenge.Utilities
         public Grid2(T[,] grid)
         {
             _grid = grid;
-            Bounds = new Rectangle(0, 0, _grid.GetLength(1), _grid.GetLength(0));
         }
 
         public Grid2(int rows, int columns) : this(new T[rows, columns]) { }
@@ -64,7 +63,7 @@ namespace CodingChallenge.Utilities
 
         public int RowCount => Bounds.Height;
 
-        public Rectangle Bounds { get; }
+        public Rectangle Bounds => new(0, 0, _grid.GetLength(1), _grid.GetLength(0));
 
         public IEnumerable<Point2> Keys => GetKeyEnumerable();
 
@@ -78,8 +77,8 @@ namespace CodingChallenge.Utilities
 
         public T this[Point2 coords]
         {
-            get => _grid[coords.Y, coords.X];
-            set => _grid[coords.Y, coords.X] = value;
+            get => this[coords.Y, coords.X];
+            set => this[coords.Y, coords.X] = value;
         }
 
         internal string DebuggerView => ToString();
@@ -87,11 +86,11 @@ namespace CodingChallenge.Utilities
         public override string ToString()
         {
             var sb = new StringBuilder();
-            for (var row = 0; row < _grid.GetLength(0); row++)
+            for (var row = 0; row < RowCount; row++)
             {
-                for (var col = 0; col < _grid.GetLength(1); col++)
+                for (var col = 0; col < ColumnCount; col++)
                 {
-                    sb.Append(_grid[row, col]);
+                    sb.Append(this[row, col]);
                 }
 
                 sb.AppendLine();
@@ -103,9 +102,9 @@ namespace CodingChallenge.Utilities
         public override int GetHashCode()
         {
             var hash = new HashCode();
-            for(var row = 0; row < _grid.GetLength(0); row++)
-                for (var col = 0; col < _grid.GetLength(1); col++)
-                    hash.Add(_grid[row, col]);
+            for (var row = 0; row < RowCount; row++)
+                for (var col = 0; col < ColumnCount; col++)
+                    hash.Add(this[row, col]);
 
             return hash.ToHashCode();
         }
@@ -113,11 +112,11 @@ namespace CodingChallenge.Utilities
         public string ToString(Func<Point2, T, char> resultSelector)
         {
             var sb = new StringBuilder();
-            for (var row = 0; row < _grid.GetLength(0); row++)
+            for (var row = 0; row < RowCount; row++)
             {
-                for (var col = 0; col < _grid.GetLength(1); col++)
+                for (var col = 0; col < ColumnCount; col++)
                 {
-                    sb.Append(resultSelector(new Point2(col, row), _grid[row, col]));
+                    sb.Append(resultSelector(new Point2(col, row), this[row, col]));
                 }
 
                 sb.AppendLine();
@@ -128,11 +127,11 @@ namespace CodingChallenge.Utilities
 
         public IEnumerator<KeyValuePair<Point2, T>> GetEnumerator()
         {
-            for (var y = 0; y < _grid.GetLength(0); y++)
+            for (var y = 0; y < RowCount; y++)
             {
-                for (var x = 0; x < _grid.GetLength(1); x++)
+                for (var x = 0; x < ColumnCount; x++)
                 {
-                    yield return new KeyValuePair<Point2, T>(new Point2(x, y), _grid[y, x]);
+                    yield return new KeyValuePair<Point2, T>(new Point2(x, y), this[y, x]);
                 }
             }
         }
@@ -144,20 +143,20 @@ namespace CodingChallenge.Utilities
 
         private IEnumerable<T> GetValueEnumerable()
         {
-            for (var y = 0; y < _grid.GetLength(0); y++)
+            for (var y = 0; y < RowCount; y++)
             {
-                for (var x = 0; x < _grid.GetLength(1); x++)
+                for (var x = 0; x < ColumnCount; x++)
                 {
-                    yield return _grid[y, x];
+                    yield return this[y, x];
                 }
             }
         }
 
         private IEnumerable<Point2> GetKeyEnumerable()
         {
-            for (var y = 0; y < _grid.GetLength(0); y++)
+            for (var y = 0; y < RowCount; y++)
             {
-                for (var x = 0; x < _grid.GetLength(1); x++)
+                for (var x = 0; x < ColumnCount; x++)
                 {
                     yield return new Point2(x, y);
                 }
