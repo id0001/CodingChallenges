@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 
-namespace CodingChallenge.Utilities;
+namespace CodingChallenge.Utilities.Collections;
 
 public sealed record ProjectedGrid2<T>
 {
@@ -39,9 +39,9 @@ public sealed record ProjectedGrid2<T>
         }
     } = GridOrientation.None;
 
-    public int RowCount => IsWidthHeightFlipped ? Grid.ColumnCount : Grid.RowCount;
+    public int RowCount => IsWidthHeightFlipped ? Grid.Width : Grid.Height;
 
-    public int ColumnCount => IsWidthHeightFlipped ? Grid.RowCount : Grid.ColumnCount;
+    public int ColumnCount => IsWidthHeightFlipped ? Grid.Height : Grid.Width;
 
     public T this[int row, int col]
     {
@@ -62,8 +62,8 @@ public sealed record ProjectedGrid2<T>
         if ((uint)row >= (uint)RowCount || (uint)col >= (uint)ColumnCount)
             throw new IndexOutOfRangeException();
 
-        var rows = Grid.RowCount;
-        var columns = Grid.ColumnCount;
+        var rows = Grid.Height;
+        var columns = Grid.Width;
         var (gridRow, gridColumn) = Orientation.Rotation switch
         {
             Rotation.Degree0 => (row, col),

@@ -1,4 +1,5 @@
-﻿using CodingChallenge.Utilities.Parsing;
+﻿using CodingChallenge.Utilities.Collections;
+using CodingChallenge.Utilities.Parsing;
 using System.Text;
 
 namespace CodingChallenge.Utilities.Extensions
@@ -40,9 +41,9 @@ namespace CodingChallenge.Utilities.Extensions
                 ArgumentNullException.ThrowIfNull(source);
 
                 var sb = new StringBuilder();
-                for (var y = 0; y < source.RowCount; y++)
+                for (var y = 0; y < source.Height; y++)
                 {
-                    for (var x = 0; x < source.ColumnCount; x++) sb.Append(source[y, x] ? '#' : '.');
+                    for (var x = 0; x < source.Width; x++) sb.Append(source[y, x] ? '#' : '.');
 
                     sb.AppendLine();
                 }

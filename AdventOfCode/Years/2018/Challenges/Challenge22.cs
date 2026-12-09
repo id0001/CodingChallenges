@@ -1,5 +1,6 @@
 using CodingChallenge.Utilities;
 using CodingChallenge.Utilities.Attributes;
+using CodingChallenge.Utilities.Collections;
 using CodingChallenge.Utilities.Collections.Graphs;
 using CodingChallenge.Utilities.Extensions;
 
@@ -13,9 +14,9 @@ public class Challenge22
     {
         var (depth, target) = ParseInput(input);
         var grid = new Grid2<int>(target.Y + 1, target.X + 1);
-        for (var y = 0; y < grid.RowCount; y++)
+        for (var y = 0; y < grid.Height; y++)
         {
-            for (var x = 0; x < grid.ColumnCount; x++)
+            for (var x = 0; x < grid.Width; x++)
             {
                 var geologicalIndex = (x, y) switch
                 {
@@ -83,9 +84,9 @@ public class Challenge22
     private static Grid2<TerrainType> CreateGrid(int depth, Point2 target)
     {
         var grid = new Grid2<int>(target.Y * 5, target.X * 5);
-        for (var y = 0; y < grid.RowCount; y++)
+        for (var y = 0; y < grid.Height; y++)
         {
-            for (var x = 0; x < grid.ColumnCount; x++)
+            for (var x = 0; x < grid.Width; x++)
             {
                 var geologicalIndex = (x, y) switch
                 {
@@ -100,7 +101,7 @@ public class Challenge22
             }
         }
 
-        var terrain = new Grid2<TerrainType>(grid.RowCount, grid.ColumnCount);
+        var terrain = new Grid2<TerrainType>(grid.Height, grid.Width);
         foreach (var (p, v) in grid)
             terrain[p] = (TerrainType)(v % 3);
 

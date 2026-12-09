@@ -1,5 +1,6 @@
 using CodingChallenge.Utilities;
 using CodingChallenge.Utilities.Attributes;
+using CodingChallenge.Utilities.Collections;
 using CodingChallenge.Utilities.Collections.Graphs;
 using CodingChallenge.Utilities.Collections.Immutable;
 using CodingChallenge.Utilities.Extensions;

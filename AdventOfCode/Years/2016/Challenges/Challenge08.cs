@@ -1,5 +1,5 @@
-using CodingChallenge.Utilities;
 using CodingChallenge.Utilities.Attributes;
+using CodingChallenge.Utilities.Collections;
 using CodingChallenge.Utilities.Extensions;
 
 namespace AdventOfCode2016.Challenges;

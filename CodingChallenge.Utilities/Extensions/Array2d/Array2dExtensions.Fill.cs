@@ -1,4 +1,6 @@
-﻿namespace CodingChallenge.Utilities.Extensions
+﻿using CodingChallenge.Utilities.Collections;
+
+namespace CodingChallenge.Utilities.Extensions
 {
     public static partial class Array2dExtensions
     {

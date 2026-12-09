@@ -1,5 +1,6 @@
 using CodingChallenge.Utilities;
 using CodingChallenge.Utilities.Attributes;
+using CodingChallenge.Utilities.Collections;
 using CodingChallenge.Utilities.Extensions;
 
 namespace AdventOfCode2020.Challenges;
@@ -16,7 +17,7 @@ public class Challenge11
         do
         {
             changed = false;
-            var next = new Grid2<char>(state.RowCount, state.ColumnCount);
+            var next = new Grid2<char>(state.Height, state.Width);
             foreach (var (p, c) in state)
             {
                 changed |= c switch
@@ -43,7 +44,7 @@ public class Challenge11
         do
         {
             changed = false;
-            var next = new Grid2<char>(state.RowCount, state.ColumnCount);
+            var next = new Grid2<char>(state.Height, state.Width);
             foreach (var (p, c) in state)
             {
                 changed |= c switch

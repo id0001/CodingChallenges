@@ -1,5 +1,6 @@
 using CodingChallenge.Utilities;
 using CodingChallenge.Utilities.Attributes;
+using CodingChallenge.Utilities.Collections;
 using CodingChallenge.Utilities.Exceptions;
 using CodingChallenge.Utilities.Extensions;
 using System.Runtime.CompilerServices;
@@ -13,7 +14,7 @@ public class Challenge24
     public string Part1(string input)
     {
         var readgrid = input.ToGrid();
-        var writegrid = new Grid2<char>(readgrid.RowCount, readgrid.ColumnCount);
+        var writegrid = new Grid2<char>(readgrid.Height, readgrid.Width);
 
         var history = new HashSet<string>();
         var dataString = readgrid.ToString();

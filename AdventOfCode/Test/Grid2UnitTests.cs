@@ -1,4 +1,5 @@
 ﻿using CodingChallenge.Utilities;
+using CodingChallenge.Utilities.Collections;
 
 namespace AdventOfCode.Test;
 
@@ -127,8 +128,8 @@ public class Grid2UnitTests
             }
         }
 
-        Assert.Equal(4, source.RowCount);
-        Assert.Equal(5, source.ColumnCount);
+        Assert.Equal(4, source.Height);
+        Assert.Equal(5, source.Width);
         Assert.Equal(GridOrientation.None, otherView.Orientation);
         Assert.Equal(orientation, projection.Orientation);
     }

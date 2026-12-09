@@ -3,6 +3,7 @@ using CodingChallenge.Utilities.Attributes;
 using CodingChallenge.Utilities.Extensions;
 using CodingChallenge.Utilities.Collections.Graphs;
 using System.Collections;
+using CodingChallenge.Utilities.Collections;
 
 namespace AdventOfCode2016.Challenges;
 

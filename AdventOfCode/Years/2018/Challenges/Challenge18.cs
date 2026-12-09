@@ -1,5 +1,6 @@
 using CodingChallenge.Utilities;
 using CodingChallenge.Utilities.Attributes;
+using CodingChallenge.Utilities.Collections;
 using CodingChallenge.Utilities.Extensions;
 
 namespace AdventOfCode2018.Challenges;
@@ -15,7 +16,7 @@ public class Challenge18
         var state = input.ToGrid();
         for (var i = 0; i < 10; i++)
         {
-            var next = new Grid2<char>(state.RowCount, state.ColumnCount);
+            var next = new Grid2<char>(state.Height, state.Width);
 
             foreach (var (p, _) in state)
                 next[p] = ExecuteAutomata(state, p);
@@ -39,7 +40,7 @@ public class Challenge18
         var total = 1_000_000_000;
         for (var i = 0; i < total; i++)
         {
-            var next = new Grid2<char>(state.RowCount, state.ColumnCount);
+            var next = new Grid2<char>(state.Height, state.Width);
 
             foreach (var (p, _) in state)
                 next[p] = ExecuteAutomata(state, p);

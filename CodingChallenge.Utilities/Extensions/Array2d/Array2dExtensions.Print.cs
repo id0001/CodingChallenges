@@ -1,4 +1,5 @@
-﻿using Spectre.Console;
+﻿using CodingChallenge.Utilities.Collections;
+using Spectre.Console;
 
 namespace CodingChallenge.Utilities.Extensions
 {
@@ -8,9 +9,9 @@ namespace CodingChallenge.Utilities.Extensions
         {
             public void SpectrePrint(Func<Point2, TSource, Text> selector)
             {
-                for (var y = 0; y < source.RowCount; y++)
+                for (var y = 0; y < source.Height; y++)
                 {
-                    for (var x = 0; x < source.ColumnCount; x++)
+                    for (var x = 0; x < source.Width; x++)
                     {
                         AnsiConsole.Write(selector(new Point2(x, y), source[y, x]));
                     }

@@ -12,7 +12,7 @@ public class Challenge17
 {
     private static readonly MD5 Hasher = MD5.Create();
     private static readonly char[] PassDirections = ['U', 'D', 'L', 'R'];
-    private static readonly Point2[] Directions = [Face.Up, Face.Down, Face.Left, Face.Right];
+    private static readonly Face[] Directions = [Face.Up, Face.Down, Face.Left, Face.Right];
     private static readonly Rectangle Bounds = new(0, 0, 4, 4);
 
     [Part(1, "RDDRLDRURD")]
@@ -39,10 +39,10 @@ public class Challenge17
 
         for (var i = 0; i < 4; i++)
         {
-            if (hash[i] == 'a' || char.IsNumber(hash[i]) || !Bounds.Contains(current.Position + Directions[i]))
+            if (hash[i] == 'a' || char.IsNumber(hash[i]) || !Bounds.Contains(current.Position + Point2.GetDirection(Directions[i])))
                 continue;
 
-            yield return (current, new Node(current.Position + Directions[i], current.Passcode + PassDirections[i]));
+            yield return (current, new Node(current.Position + Point2.GetDirection(Directions[i]), current.Passcode + PassDirections[i]));
         }
     }
 

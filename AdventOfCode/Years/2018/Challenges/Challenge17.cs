@@ -45,10 +45,10 @@ public class Challenge17
         if (CanFlowDown(current, sand, water))
             hitVoid = Flow(current.Down, sand, water);
 
-        if(CanFlowSideways(current, Face.Left, sand,water))
+        if(CanFlowSideways(current, Point2.GetDirection(Face.Left), sand,water))
             hitVoid = Flow(current.Left, sand, water);
 
-        if (CanFlowSideways(current, Face.Right, sand, water))
+        if (CanFlowSideways(current, Point2.GetDirection(Face.Right), sand, water))
             hitVoid = Flow(current.Right, sand, water);
 
         if (!hitVoid && water[current] == Water.Flowing)

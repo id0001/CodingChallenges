@@ -2,8 +2,19 @@
 using System.Diagnostics;
 using System.Text;
 
-namespace CodingChallenge.Utilities
+namespace CodingChallenge.Utilities.Collections
 {
+    public interface IGrid2<T> : IEnumerable<KeyValuePair<Point2, T>>
+    {
+        int Width { get; }
+        int Height { get; }
+        Rectangle Bounds { get; }
+        IEnumerable<Point2> Keys { get; }
+        IEnumerable<T> Values { get; }
+        T this[Point2 coords] { get; }
+        T this[int row, int col] { get; }
+    }
+
     public sealed class Grid2
     {
         public static Grid2<T> Fill<T>(int rows, int columns, T value) => Fill(rows, columns, _ => value);
@@ -48,7 +59,7 @@ namespace CodingChallenge.Utilities
     }
 
     [DebuggerDisplay("{DebuggerView,nq}")]
-    public sealed class Grid2<T> : IEnumerable<KeyValuePair<Point2, T>>
+    public sealed class Grid2<T> : IGrid2<T>
     {
         private readonly T[,] _grid;
 
@@ -59,9 +70,9 @@ namespace CodingChallenge.Utilities
 
         public Grid2(int rows, int columns) : this(new T[rows, columns]) { }
 
-        public int ColumnCount => Bounds.Width;
+        public int Width => Bounds.Width;
 
-        public int RowCount => Bounds.Height;
+        public int Height => Bounds.Height;
 
         public Rectangle Bounds => new(0, 0, _grid.GetLength(1), _grid.GetLength(0));
 
@@ -86,9 +97,9 @@ namespace CodingChallenge.Utilities
         public override string ToString()
         {
             var sb = new StringBuilder();
-            for (var row = 0; row < RowCount; row++)
+            for (var row = 0; row < Height; row++)
             {
-                for (var col = 0; col < ColumnCount; col++)
+                for (var col = 0; col < Width; col++)
                 {
                     sb.Append(this[row, col]);
                 }
@@ -102,8 +113,8 @@ namespace CodingChallenge.Utilities
         public override int GetHashCode()
         {
             var hash = new HashCode();
-            for (var row = 0; row < RowCount; row++)
-                for (var col = 0; col < ColumnCount; col++)
+            for (var row = 0; row < Height; row++)
+                for (var col = 0; col < Width; col++)
                     hash.Add(this[row, col]);
 
             return hash.ToHashCode();
@@ -112,9 +123,9 @@ namespace CodingChallenge.Utilities
         public string ToString(Func<Point2, T, char> resultSelector)
         {
             var sb = new StringBuilder();
-            for (var row = 0; row < RowCount; row++)
+            for (var row = 0; row < Height; row++)
             {
-                for (var col = 0; col < ColumnCount; col++)
+                for (var col = 0; col < Width; col++)
                 {
                     sb.Append(resultSelector(new Point2(col, row), this[row, col]));
                 }
@@ -127,9 +138,9 @@ namespace CodingChallenge.Utilities
 
         public IEnumerator<KeyValuePair<Point2, T>> GetEnumerator()
         {
-            for (var y = 0; y < RowCount; y++)
+            for (var y = 0; y < Height; y++)
             {
-                for (var x = 0; x < ColumnCount; x++)
+                for (var x = 0; x < Width; x++)
                 {
                     yield return new KeyValuePair<Point2, T>(new Point2(x, y), this[y, x]);
                 }
@@ -143,9 +154,9 @@ namespace CodingChallenge.Utilities
 
         private IEnumerable<T> GetValueEnumerable()
         {
-            for (var y = 0; y < RowCount; y++)
+            for (var y = 0; y < Height; y++)
             {
-                for (var x = 0; x < ColumnCount; x++)
+                for (var x = 0; x < Width; x++)
                 {
                     yield return this[y, x];
                 }
@@ -154,9 +165,9 @@ namespace CodingChallenge.Utilities
 
         private IEnumerable<Point2> GetKeyEnumerable()
         {
-            for (var y = 0; y < RowCount; y++)
+            for (var y = 0; y < Height; y++)
             {
-                for (var x = 0; x < ColumnCount; x++)
+                for (var x = 0; x < Width; x++)
                 {
                     yield return new Point2(x, y);
                 }

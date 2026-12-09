@@ -1,5 +1,6 @@
 using CodingChallenge.Utilities;
 using CodingChallenge.Utilities.Attributes;
+using CodingChallenge.Utilities.Collections;
 using CodingChallenge.Utilities.Collections.Graphs;
 using CodingChallenge.Utilities.Extensions;
 using System.Numerics;
@@ -80,7 +81,7 @@ public class Challenge20
                 {
                     var dir = neighbor - p;
                     var name = GetName(grid, neighbor, dir);
-                    var isOuter = p.X == 2 || p.X == grid.ColumnCount - 3 || p.Y == 2 || p.Y == grid.RowCount - 3;
+                    var isOuter = p.X == 2 || p.X == grid.Width - 3 || p.Y == 2 || p.Y == grid.Height - 3;
 
                     portals.Add(p, new Portal(p, name, isOuter ? PortalType.Outer : PortalType.Inner));
                 }

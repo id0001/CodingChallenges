@@ -81,6 +81,15 @@
         public static int ManhattanDistance(Point2 p0, Point2 p1)
             => Math.Abs(p1.X - p0.X) + Math.Abs(p1.Y - p0.Y);
 
+        public static Point2 GetDirection(Face face) => face switch
+        {
+            Face.Up => new Point2(0, -1),
+            Face.Right => new Point2(1, 0),
+            Face.Down => new Point2(0, 1),
+            Face.Left => new Point2(-1, 0),
+            _ => throw new ArgumentOutOfRangeException(nameof(face), face, null)
+        };
+
         private static IEnumerable<Point2> BresenhamLineHigh(int x0, int y0, int x1, int y1)
         {
             var dx = x1 - x0;

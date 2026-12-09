@@ -1,4 +1,7 @@
-﻿namespace CodingChallenge.Utilities.Extensions;
+﻿using CodingChallenge.Utilities.Collections;
+using CodingChallenge.Utilities.Collections.Immutable;
+
+namespace CodingChallenge.Utilities.Extensions;
 
 public static class Grid2Extensions
 {
@@ -36,6 +39,12 @@ public static class Grid2Extensions
             ArgumentNullException.ThrowIfNull(source);
 
             return Enumerable.Range(0, source.Bounds.Width).Select(c => Column(source, c));
+        }
+
+        public ImmutableGrid2<TSource> ToImmutableGrid()
+        {
+            ArgumentNullException.ThrowIfNull(source);
+            return ImmutableGrid2.Create(source);
         }
     }
 }

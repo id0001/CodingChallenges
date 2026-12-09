@@ -1,4 +1,6 @@
-﻿namespace CodingChallenge.Utilities.Extensions
+﻿using CodingChallenge.Utilities.Collections;
+
+namespace CodingChallenge.Utilities.Extensions
 {
     public static partial class StringExtensions
     {
@@ -12,9 +14,9 @@
                 var maxWidth = lines.Max(l => l.Length);
 
                 var grid = new Grid2<char>(lines.Count, maxWidth);
-                for (var row = 0; row < grid.RowCount; row++)
+                for (var row = 0; row < grid.Height; row++)
                 {
-                    for (var col = 0; col < grid.ColumnCount; col++)
+                    for (var col = 0; col < grid.Width; col++)
                         grid[row, col] = lines[row].Length > col ? lines[row][col] : ' ';
                 }
 
@@ -29,9 +31,9 @@
                 var maxWidth = lines.Max(l => l.Length);
 
                 var grid = new Grid2<T>(lines.Count, maxWidth);
-                for (var row = 0; row < grid.RowCount; row++)
+                for (var row = 0; row < grid.Height; row++)
                 {
-                    for (var col = 0; col < grid.ColumnCount; col++)
+                    for (var col = 0; col < grid.Width; col++)
                     {
                         var p = new Point2(col, row);
                         grid[row, col] = selector(p, lines[row].Length > col ? lines[row][col] : ' ');

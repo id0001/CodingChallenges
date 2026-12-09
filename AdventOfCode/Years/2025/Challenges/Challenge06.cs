@@ -1,5 +1,6 @@
 using CodingChallenge.Utilities;
 using CodingChallenge.Utilities.Attributes;
+using CodingChallenge.Utilities.Collections;
 using CodingChallenge.Utilities.Extensions;
 
 namespace AdventOfCode2025.Challenges;
@@ -13,17 +14,17 @@ public class Challenge06
         var grid = new Grid2<string>(input.Lines(line => line.SplitBy(" ").ToArray()).ToArray().To2dArray());
 
         long sum = 0;
-        for (var x = 0; x < grid.ColumnCount; x++)
+        for (var x = 0; x < grid.Width; x++)
         {
             long value = grid[0, x].As<long>();
-            switch (grid[grid.RowCount - 1, x])
+            switch (grid[grid.Height - 1, x])
             {
                 case "*":
-                    for (var y = 1; y < grid.RowCount - 1; y++)
+                    for (var y = 1; y < grid.Height - 1; y++)
                         value *= grid[y, x].As<long>();
                     break;
                 case "+":
-                    for (var y = 1; y < grid.RowCount - 1; y++)
+                    for (var y = 1; y < grid.Height - 1; y++)
                         value += grid[y, x].As<long>();
                     break;
             }
@@ -41,14 +42,14 @@ public class Challenge06
 
         var numbers = new List<long>();
         var sum = 0L;
-        for (var x = grid.ColumnCount - 1; x >= 0; x--)
+        for (var x = grid.Width - 1; x >= 0; x--)
         {
             var number = grid.Column(x).Where(char.IsNumber).AsString().As<long>();
             numbers.Add(number);
 
-            if (grid[grid.RowCount - 1, x] != ' ')
+            if (grid[grid.Height - 1, x] != ' ')
             {
-                switch (grid[grid.RowCount - 1, x])
+                switch (grid[grid.Height - 1, x])
                 {
                     case '*':
                         sum += numbers.Product();

@@ -1,4 +1,5 @@
-﻿using System.Numerics;
+﻿using CodingChallenge.Utilities.Collections;
+using System.Numerics;
 
 namespace CodingChallenge.Utilities.Utilities
 {
@@ -36,17 +37,17 @@ namespace CodingChallenge.Utilities.Utilities
 
         private static Grid2<T> Preprocess(Grid2<T> source)
         {
-            var aux = new Grid2<T>(source.RowCount, source.ColumnCount);
+            var aux = new Grid2<T>(source.Height, source.Width);
 
-            for (var x = 0; x < source.ColumnCount; x++)
+            for (var x = 0; x < source.Width; x++)
                 aux[0, x] = source[0, x];
 
-            for (var y = 1; y < source.RowCount; y++)
-                for (var x = 0; x < source.ColumnCount; x++)
+            for (var y = 1; y < source.Height; y++)
+                for (var x = 0; x < source.Width; x++)
                     aux[y, x] = source[y, x] + aux[y - 1, x];
 
-            for (var y = 0; y < source.RowCount; y++)
-                for (var x = 1; x < source.ColumnCount; x++)
+            for (var y = 0; y < source.Height; y++)
+                for (var x = 1; x < source.Width; x++)
                     aux[y, x] += aux[y, x - 1];
 
             return aux;

@@ -1,4 +1,6 @@
-﻿namespace CodingChallenge.Utilities.Extensions
+﻿using CodingChallenge.Utilities.Collections;
+
+namespace CodingChallenge.Utilities.Extensions
 {
     public static partial class Array2dExtensions
     {
@@ -31,10 +33,10 @@
             {
                 ArgumentNullException.ThrowIfNull(source);
 
-                var result = new TSource[source.RowCount, source.ColumnCount];
-                for (var y = 0; y < source.RowCount; y++)
+                var result = new TSource[source.Height, source.Width];
+                for (var y = 0; y < source.Height; y++)
                 {
-                    for (var x = 0; x < source.ColumnCount; x++)
+                    for (var x = 0; x < source.Width; x++)
                         result[y, x] = source[y, x];
                 }
 

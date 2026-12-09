@@ -1,4 +1,6 @@
-﻿namespace CodingChallenge.Utilities.Extensions
+﻿using CodingChallenge.Utilities.Collections;
+
+namespace CodingChallenge.Utilities.Extensions
 {
     public static partial class Array2dExtensions
     {
@@ -8,10 +10,10 @@
             {
                 ArgumentNullException.ThrowIfNull(source);
 
-                var updated = new Grid2<T>(source.RowCount, source.ColumnCount);
-                for (var y = 0; y < source.RowCount; y++)
-                    for (var x = 0; x < source.ColumnCount; x++)
-                        updated[updated.RowCount - 1 - y, x] = source[y, x];
+                var updated = new Grid2<T>(source.Height, source.Width);
+                for (var y = 0; y < source.Height; y++)
+                    for (var x = 0; x < source.Width; x++)
+                        updated[updated.Height - 1 - y, x] = source[y, x];
 
                 return updated;
             }
@@ -20,10 +22,10 @@
             {
                 ArgumentNullException.ThrowIfNull(source);
 
-                var updated = new Grid2<T>(source.RowCount, source.ColumnCount);
-                for (var y = 0; y < source.RowCount; y++)
-                    for (var x = 0; x < source.ColumnCount; x++)
-                        updated[y, updated.ColumnCount - 1 - x] = source[y, x];
+                var updated = new Grid2<T>(source.Height, source.Width);
+                for (var y = 0; y < source.Height; y++)
+                    for (var x = 0; x < source.Width; x++)
+                        updated[y, updated.Width - 1 - x] = source[y, x];
 
                 return updated;
             }
