@@ -29,22 +29,27 @@ public class Challenge09
 
     private void FixInitialBoard(Grid2<char> grid)
     {
-        var damaged = grid.Where(x => x.Value == '.').Select(x => x.Key).ToList();
-        var fixedTraces = 0;
-        do
+        var queue = new Queue<Point2>([.. grid.Where(x => x.Value == '.').Select(x => x.Key)]);
+        while(queue.Count > 0)
         {
-            fixedTraces = 0;
-            foreach (var p in damaged.ToArray())
+            var current = queue.Dequeue();
+            var potentials = GetPotentialTraces(grid, current);
+            if(potentials.Count == 1)
             {
-                var potentials = GetPotentialTraces(grid, p);
-                if (potentials.Count == 1)
-                {
-                    grid[p] = potentials.Single();
-                    fixedTraces++;
-                    damaged.Remove(p);
-                }
+                grid[current] = potentials.Single();
+
+                EnqueIfDamaged(queue, grid, current.Up);
+                EnqueIfDamaged(queue, grid, current.Down);
+                EnqueIfDamaged(queue, grid, current.Left);
+                EnqueIfDamaged(queue, grid, current.Right);
             }
-        } while (fixedTraces > 0);
+        }
+    }
+
+    private static void EnqueIfDamaged(Queue<Point2> queue, IGrid2<char> grid, Point2 p)
+    {
+        if (grid.Bounds.Contains(p) && grid[p] == '.')
+            queue.Enqueue(p);
     }
 
     private static ImmutableGrid2<char>? BuildCompleteBoard(ImmutableGrid2<char> grid)
