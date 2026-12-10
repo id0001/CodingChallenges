@@ -4,6 +4,7 @@
     {
         public static readonly Point2 Zero = new();
         public static readonly Point2 One = new(1, 1);
+        public static readonly Point2[] Directions = [new Point2(0, -1), new Point2(1, 0), new Point2(0, 1), new Point2(-1, 0)];
 
         public Point2 Left => new(X - 1, Y);
 
