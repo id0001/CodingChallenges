@@ -1,25 +1,25 @@
 ﻿namespace CodingChallenge.Utilities.Collections
 {
-    public class UnionFind<T>
+    public class DisjointSet<T>
         where T : notnull
     {
         private readonly IEqualityComparer<T> _comparer;
         private readonly Dictionary<T, T> _parent;
         private readonly Dictionary<T, int> _rank;
 
-        public UnionFind() : this(Enumerable.Empty<T>())
+        public DisjointSet() : this(Enumerable.Empty<T>())
         {
         }
 
-        public UnionFind(IEnumerable<T> source) : this(source, null)
+        public DisjointSet(IEnumerable<T> source) : this(source, null)
         {
         }
 
-        public UnionFind(IEqualityComparer<T> comparer) : this(Enumerable.Empty<T>(), comparer)
+        public DisjointSet(IEqualityComparer<T> comparer) : this(Enumerable.Empty<T>(), comparer)
         {
         }
 
-        public UnionFind(IEnumerable<T> source, IEqualityComparer<T>? comparer)
+        public DisjointSet(IEnumerable<T> source, IEqualityComparer<T>? comparer)
         {
             _comparer = comparer ?? EqualityComparer<T>.Default;
             _parent = new(_comparer);
@@ -29,6 +29,8 @@
                 MakeSet(item);
         }
 
+        public int ComponentCount { get; private set; }
+
         public bool MakeSet(T value)
         {
             if (_parent.ContainsKey(value))
@@ -36,6 +38,7 @@
 
             _parent.Add(value, value);
             _rank.Add(value, 0);
+            ComponentCount++;
             return true;
         }
 
@@ -72,6 +75,15 @@
                 _parent[rootB] = rootA;
                 _rank[rootA]++;
             }
+
+            ComponentCount--;
+        }
+
+        public void Clear()
+        {
+            _parent.Clear();
+            _rank.Clear();
+            ComponentCount = 0;
         }
 
         public IEnumerable<HashSet<T>> GetAllSets() 

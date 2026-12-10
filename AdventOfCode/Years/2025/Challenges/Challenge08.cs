@@ -13,7 +13,7 @@ public class Challenge08
     {
         var vertices = input.Lines(line => line.SplitBy<int>(",").Transform(v => new Point3(v.First(), v.Second(), v.Third()))).ToList();
 
-        var dsu = new UnionFind<Point3>(vertices);
+        var dsu = new DisjointSet<Point3>(vertices);
         foreach (var (a, b, _) in EnumerateDistances(vertices).OrderBy(e => e.Distance).Take(1000))
             dsu.Union(a, b);
 
@@ -26,7 +26,7 @@ public class Challenge08
         var vertices = input.Lines(line => line.SplitBy<int>(",").Transform(v => new Point3(v.First(), v.Second(), v.Third()))).ToList();
 
         int vertexCount = vertices.Count;
-        var dsu = new UnionFind<Point3>(vertices);
+        var dsu = new DisjointSet<Point3>(vertices);
         foreach (var (a, b, _) in EnumerateDistances(vertices).OrderBy(e => e.Distance))
         {
             if (!dsu.AreConnected(a, b))
