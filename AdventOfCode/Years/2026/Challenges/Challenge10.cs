@@ -36,10 +36,12 @@ public class Challenge10
 
     private static long RunGrid2(Grid2<char> grid)
     {
-        var start = new State(FindRobots(grid), 0);
+        var robots = FindRobots(grid);
+        var start = new State(robots, 0);
         var shelters = FindShelters2(grid);
+        var minDistances = GetMinDistances(grid, shelters);
 
-        var res = Graph.Implicit<State, int>(c => GetAjacent2(grid, c)).AStar(s => GetHeuristic(shelters, s)).ShortestPath(start, s => IsFinished(s.Robots, shelters));
+        var res = Graph.Implicit<State, int>(c => GetAjacent2(grid, c)).AStar(s => GetHeuristic(minDistances, s)).ShortestPath(start, s => IsFinished(s.Robots, shelters));
         return res.Cost;
     }
 
@@ -75,10 +77,7 @@ public class Challenge10
         }
     }
 
-    private static int GetHeuristic(Point2[] shelters, State state)
-    {
-        return Enumerable.Range(0, state.Robots.Count).Max(i => Point2.ManhattanDistance(shelters[i], state.Robots[i]));
-    }
+    private static int GetHeuristic(Dictionary<Point2, int> distances, State state) => state.Robots.Max(r => distances[r]);
 
     private static Point2[] FindShelters2(Grid2<char> grid)
     {
@@ -86,6 +85,17 @@ public class Challenge10
         var shelters = FindShelters(grid);
 
         return Graph.Implicit<State>(c => GetAjacent(grid, c)).Bfs().ShortestPath(start, s => IsFinished(s.Robots, shelters)).Last().Robots.ToArray();
+    }
+
+    private static Dictionary<Point2, int> GetMinDistances(Grid2<char> grid, Point2[] shelters)
+    {
+        var walingGraph = Graph.Implicit<Point2>(p => p.GetNeighbors().Where(n => grid[n] != '#').Select(n => (p, n)));
+        var shelterDistances = shelters.Select(s => walingGraph.Bfs().Distances(s)).ToArray();
+
+        return shelterDistances
+            .SelectMany(d => d)
+            .GroupBy(kv => kv.Key)
+            .ToDictionary(g => g.Key, g => g.Min(kv => kv.Value));
     }
 
     private static Point2[] FindRobots(Grid2<char> grid) => grid.Where(x => x.Value == '@').Select(x => x.Key).ToArray();
