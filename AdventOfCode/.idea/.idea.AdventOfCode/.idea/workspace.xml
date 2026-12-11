@@ -14,7 +14,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="BackgroundAgentGlobalSettings">
-    <option name="selectedModelId" value="auto" />
+    <option name="selectedModelId" value="mai-code-2" />
   </component>
   <component name="CMakeProjectFlavorService">
     <option name="flavorId" value="CMakePlainProjectFlavor" />
@@ -24,7 +24,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="835be569-0733-4b48-9f2a-ff38b46959ec" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Years/2026/Challenges/Challenge05.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Years/2026/Challenges/Challenge05.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../CodingChallenge.Utilities/Collections/RangeSet.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../CodingChallenge.Utilities/Range.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.AdventOfCode/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.AdventOfCode/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Years/2026/Challenges/Challenge11.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Years/2026/Challenges/Challenge11.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,6 +36,7 @@
   </component>
   <component name="CopilotPersistence">
     <persistenceIdMap>
+      <entry key="_C:/Users/yorrick/git/dotnet/CodingChallenges" value="3NKVrg7zLd8VFykP1TLV9SEZc5s" />
       <entry key="_C:/Users/yorrick/git/dotnet/CodingChallenges/AdventOfCode" value="3MyX6ZOTfZ3aG82HH0gtBpJpYxy" />
     </persistenceIdMap>
   </component>
@@ -49,6 +53,10 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/136c194f96aa8e1cd2c89d11507015b454740f5e6972a94e1e767e37b376dd/ArgumentOutOfRangeException.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/9a6b1457cbcf17db31a383ba49ef9bcc786cf3ef77146d997eee499b27a46d/Object.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../CodingChallenge.Utilities/Collections/RangeSet.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../CodingChallenge.Utilities/Collections/Trees/RangeTree.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../CodingChallenge.Utilities/Extensions/Trees/RangeTree.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../CodingChallenge.Utilities/Range.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -56,61 +64,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.9139768806733687E-298" />
-      <entry key="S2" value="3.83007168780945E-75" />
-      <entry key="S5" value="2.10595627532779E-30" />
-      <entry key="S10" value="1.9908788996054776E-15" />
-      <entry key="S30" value="3.5710200573459055E-5" />
-      <entry key="S60" value="0.026990705311124578" />
-      <entry key="M2" value="1.2467066152078088" />
-      <entry key="M5" value="19.093087082522906" />
-      <entry key="M10" value="66.12204317215573" />
-      <entry key="M15" value="115.70342191986467" />
-      <entry key="M30" value="229.01647182609022" />
-      <entry key="H1" value="339.6526650310053" />
-      <entry key="H2" value="419.38529162812415" />
-      <entry key="H4" value="475.59863593119275" />
-      <entry key="D1" value="876.7067482842841" />
-      <entry key="W1" value="1278.079483464741" />
-    </decayedCancelled>
-    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.000002728434613" />
-      <entry key="S60" value="1.0050370190163649" />
-      <entry key="M2" value="1.2874508441627852" />
-      <entry key="M5" value="5.497515398436868" />
-      <entry key="M10" value="17.59504330541456" />
-      <entry key="M15" value="31.009862177082233" />
-      <entry key="M30" value="61.83895823384526" />
-      <entry key="H1" value="91.62658856177457" />
-      <entry key="H2" value="112.916445264445" />
-      <entry key="H4" value="129.65865499950468" />
-      <entry key="D1" value="308.4840191554974" />
-      <entry key="W1" value="491.5861751595263" />
+      <entry key="S2" value="1.0000000008571457" />
+      <entry key="S5" value="1.0003110359308047" />
+      <entry key="S10" value="1.039399216645652" />
+      <entry key="S30" value="3.6627634912490907" />
+      <entry key="S60" value="11.36384636864315" />
+      <entry key="M2" value="24.810641953485394" />
+      <entry key="M5" value="52.644337464010775" />
+      <entry key="M10" value="83.58903891231424" />
+      <entry key="M15" value="114.19766687701554" />
+      <entry key="M30" value="231.707422255512" />
+      <entry key="H1" value="456.590175627889" />
+      <entry key="H2" value="767.1054603272013" />
+      <entry key="H4" value="1120.2252281172762" />
+      <entry key="D1" value="2006.158316093704" />
+      <entry key="W1" value="2587.313539385312" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.1650553824789834E-202" />
+      <entry key="MS500" value="5.262016197928357E-41" />
+      <entry key="S2" value="1.8650691518435332E-10" />
+      <entry key="S5" value="3.672275316264436E-4" />
+      <entry key="S10" value="0.060551989272538784" />
+      <entry key="S30" value="2.787805575690014" />
+      <entry key="S60" value="9.07406974927248" />
+      <entry key="M2" value="18.96084113309272" />
+      <entry key="M5" value="37.440358064475376" />
+      <entry key="M10" value="56.76161411608672" />
+      <entry key="M15" value="73.57240293934137" />
+      <entry key="M30" value="116.55929185638536" />
+      <entry key="H1" value="171.57645847070543" />
+      <entry key="H2" value="236.56247898398905" />
+      <entry key="H4" value="312.5438618012815" />
+      <entry key="D1" value="584.8095759840623" />
+      <entry key="W1" value="818.251922821368" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="5.161220901178612E-4" />
-      <entry key="MS500" value="0.22006475339078774" />
-      <entry key="S2" value="0.6849164899827829" />
-      <entry key="S5" value="0.8595181441719972" />
-      <entry key="S10" value="0.927102013897069" />
-      <entry key="S30" value="0.975123413959949" />
-      <entry key="S60" value="1.019380068490104" />
-      <entry key="M2" value="2.524038787255634" />
-      <entry key="M5" value="24.561886394665887" />
-      <entry key="M10" value="83.66970875599587" />
-      <entry key="M15" value="146.65820877227992" />
-      <entry key="M30" value="290.80081970619585" />
-      <entry key="H1" value="431.23867113194495" />
-      <entry key="H2" value="532.276648884707" />
-      <entry key="H4" value="605.2429189008292" />
-      <entry key="D1" value="1185.185066487064" />
-      <entry key="W1" value="1769.6643350758611" />
+      <entry key="MS100" value="0.9395227492140118" />
+      <entry key="MS500" value="0.9876008614453725" />
+      <entry key="S2" value="0.9968856980957345" />
+      <entry key="S5" value="0.999375633018917" />
+      <entry key="S10" value="1.0951934030664567" />
+      <entry key="S30" value="6.384510582985944" />
+      <entry key="S60" value="20.32311678314657" />
+      <entry key="M2" value="43.643318138223975" />
+      <entry key="M5" value="89.97705892824807" />
+      <entry key="M10" value="140.26715318719752" />
+      <entry key="M15" value="187.69728980364937" />
+      <entry key="M30" value="348.20715325607057" />
+      <entry key="H1" value="628.1194294966215" />
+      <entry key="H2" value="1003.6306884749207" />
+      <entry key="H4" value="1432.740963579792" />
+      <entry key="D1" value="2590.957660180164" />
+      <entry key="W1" value="3405.563337816627" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -120,15 +128,19 @@
   &quot;associatedIndex&quot;: 2
 }</component>
   <component name="ProjectId" id="37FcSag1OoU4O5c9ylTuR5uPoqN" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectSessionTemplates">
     <option name="panelTemplate">
       <template>
-        <option name="fusionEnabled" value="true" />
+        <option name="fusionEnabled" value="false" />
+        <option name="fusionTierId" value="balance" />
         <option name="modeId" value="Agent" />
         <option name="model">
           <model>
             <option name="modelType" value="builtin_id" />
-            <option name="modelValue" value="fusion" />
+            <option name="modelValue" value="mai-code-2" />
           </model>
         </option>
         <option name="targetType" value="BACKGROUND" />
@@ -145,7 +157,7 @@
   "keyToString": {
     ".NET Project.2015.executor": "Debug",
     ".NET Project.2017.executor": "Run",
-    ".NET Project.2026.executor": "Run",
+    ".NET Project.2026.executor": "Debug",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -381,6 +393,7 @@
       <workItem from="1796323608336" duration="90000" />
       <workItem from="1796326246454" duration="6143000" />
       <workItem from="1796375268003" duration="13038000" />
+      <workItem from="1796982054802" duration="11817000" />
     </task>
     <servers />
   </component>
