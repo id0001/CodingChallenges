@@ -95,7 +95,6 @@ public class Challenge12
     {
         var result = new Dictionary<char, Dictionary<(Point2, Point2), long>>();
 
-
         foreach (var room in rooms.Values)
         {
             result.Add(room.Id, new Dictionary<(Point2, Point2), long>());
@@ -117,18 +116,6 @@ public class Challenge12
         .Where(n => grid.Bounds.Contains(n) && grid[n] == '.')
         .Select(n => (current, n));
 
-    private static IEnumerable<(TemplateLocation, TemplateLocation)> GetTemplateAdjacent(Grid2<char> grid, Dictionary<char, Dictionary<(Point2, Point2), int>> distanceTable, TemplateLocation current)
-    {
-        var distances = distanceTable[grid[current.Position]];
-        var edges = distances.Where(x => x.Key.Item1 == current.Side);
-
-        foreach (var edge in edges)
-        {
-            var next = new TemplateLocation(edge.Key.Item2, current.Position);
-            yield return (current, next);
-        }
-    }
-
     private static Dictionary<char, Room> ParseInput(string input)
     {
         var rooms = input.Paragraphs(3).ToList();
@@ -145,7 +132,6 @@ public class Challenge12
 
         return result;
     }
-
 
     private sealed record Room(char Id, Grid2<char> Template, Grid2<char> Mundane);
 
