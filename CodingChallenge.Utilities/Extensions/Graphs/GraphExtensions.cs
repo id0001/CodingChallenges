@@ -1,18 +1,20 @@
 ﻿using CodingChallenge.Utilities.Collections.Graphs;
 using CodingChallenge.Utilities.Collections.Graphs.Algorithms;
+using System.Numerics;
 
 namespace CodingChallenge.Utilities.Extensions
 {
     public static partial class GraphExtensions
     {
-        extension<TVertex>(IWeightedImplicitGraph<TVertex, int> source)
+        extension<TVertex, TNumber>(IWeightedImplicitGraph<TVertex, TNumber> source)
             where TVertex : notnull, IEquatable<TVertex>
+            where TNumber : IBinaryInteger<TNumber>
         {
-            public AStarAlgorithm<TVertex> AStar(Func<TVertex, int> heuristic)
-                => new AStarAlgorithm<TVertex>(source.OutEdges, heuristic);
+            public AStarAlgorithm<TVertex, TNumber> AStar(Func<TVertex, TNumber> heuristic)
+                => new AStarAlgorithm<TVertex, TNumber>(source.OutEdges, heuristic);
 
-            public AStarAlgorithm<TVertex> Dijkstra()
-                => new AStarAlgorithm<TVertex>(source.OutEdges, _ => 0);
+            public AStarAlgorithm<TVertex, TNumber> Dijkstra()
+                => new AStarAlgorithm<TVertex, TNumber>(source.OutEdges, _ => TNumber.Zero);
         }
 
         extension<TVertex>(IImplicitGraph<TVertex> source)

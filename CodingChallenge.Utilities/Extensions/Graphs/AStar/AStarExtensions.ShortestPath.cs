@@ -1,17 +1,19 @@
 ﻿using CodingChallenge.Utilities.Collections.Graphs.Algorithms;
 using CodingChallenge.Utilities.Exceptions;
+using System.Numerics;
 
 namespace CodingChallenge.Utilities.Extensions
 {
     public static partial class AStarExtensions
     {
-        extension<TVertex>(AStarAlgorithm<TVertex> source)
+        extension<TVertex, TNumber>(AStarAlgorithm<TVertex, TNumber> source)
             where TVertex : notnull, IEquatable<TVertex>
+            where TNumber : IBinaryInteger<TNumber>
         {
-            public (TVertex[] Path, int Cost) ShortestPath(TVertex from, TVertex to)
+            public (TVertex[] Path, TNumber Cost) ShortestPath(TVertex from, TVertex to)
             => ShortestPath(source, from, c => c.Equals(to));
 
-            public (TVertex[] Path, int Cost) ShortestPath(TVertex from, Func<TVertex, bool> isFinished)
+            public (TVertex[] Path, TNumber Cost) ShortestPath(TVertex from, Func<TVertex, bool> isFinished)
             {
                 if (!TryShortestPath(source, from, isFinished, out var path, out var cost))
                     throw new PathNotFoundException();
@@ -19,17 +21,17 @@ namespace CodingChallenge.Utilities.Extensions
                 return (path, cost);
             }
 
-            public bool TryShortestPath(TVertex from, TVertex to, out TVertex[] path, out int cost)
+            public bool TryShortestPath(TVertex from, TVertex to, out TVertex[] path, out TNumber cost)
                 => TryShortestPath(source, from, c => c.Equals(to), out path, out cost);
 
-            public bool TryShortestPath(TVertex from, Func<TVertex, bool> isFinished, out TVertex[] path, out int cost)
+            public bool TryShortestPath(TVertex from, Func<TVertex, bool> isFinished, out TVertex[] path, out TNumber cost)
             {
                 ArgumentNullException.ThrowIfNull(source);
                 ArgumentNullException.ThrowIfNull(isFinished);
 
-                PriorityQueue<TVertex, int> queue = new([(from, 0)]);
+                PriorityQueue<TVertex, TNumber> queue = new([(from, TNumber.Zero)]);
                 Dictionary<TVertex, TVertex> cameFrom = new();
-                Dictionary<TVertex, int> costSoFar = new() { { from, 0 } };
+                Dictionary<TVertex, TNumber> costSoFar = new() { { from, TNumber.Zero } };
 
                 while (queue.Count > 0)
                 {
@@ -55,7 +57,7 @@ namespace CodingChallenge.Utilities.Extensions
                 }
 
                 path = [];
-                cost = -1;
+                cost = -TNumber.One;
                 return false;
             }
         }
